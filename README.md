@@ -1,6 +1,6 @@
-# Austin + Hill Country Events
+# ATX Cultural Guru
 
-A mobile-friendly weekly events guide curated by Celeste Marlowe.
+A mobile-friendly Austin and Hill Country cultural events guide curated by Celeste Marlowe.
 
 The public site contains only public event information. Personal calendars, attendance history, ratings, preference profiles, and recommendation data must never be committed to this repository.
 

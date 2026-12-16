@@ -145,6 +145,8 @@
       .source { color: var(--ink); }
     }
   </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIINfQ3ynhWeJ63qMZ2Yd1Z9vL3h3aG7wYg=" crossorigin="">
+  <link rel="stylesheet" href="location-filter.css">
 </head>
 <body>
   <header class="hero">
@@ -159,6 +161,37 @@
       </div>
     </div>
   </header>
+
+  <section class="location-shell" aria-labelledby="locationTitle">
+    <div class="location-card">
+      <h2 id="locationTitle">Find events near you</h2>
+      <p class="location-intro">Enter a city, ZIP code, or address, then choose how far you want to travel.</p>
+      <form class="location-form" id="locationForm">
+        <label class="location-field">Starting location
+          <input class="location-input" id="locationQuery" type="search" value="Texas State Capitol, Austin, TX" autocomplete="postal-code" placeholder="City, ZIP code, or address">
+        </label>
+        <label class="location-field">Travel radius
+          <select class="radius-select" id="radiusSelect">
+            <option value="5">5 miles</option>
+            <option value="10">10 miles</option>
+            <option value="25">25 miles</option>
+            <option value="50">50 miles</option>
+            <option value="90" selected>90 miles</option>
+            <option value="150">150 miles</option>
+            <option value="250">250 miles</option>
+          </select>
+        </label>
+        <button class="location-button" type="submit">Apply</button>
+        <button class="location-button secondary" id="useLocation" type="button">Use my location</button>
+      </form>
+      <p class="location-status" id="locationStatus" aria-live="polite">Showing events within 90 miles of Texas State Capitol, Austin, TX.</p>
+      <details class="map-details" id="mapDetails">
+        <summary>View event radius map</summary>
+        <div id="eventMap" role="img" aria-label="Map showing the selected event radius and matching venues"></div>
+        <p class="map-note">The radius is straight-line distance. Driving distance may be longer. Map data © OpenStreetMap contributors.</p>
+      </details>
+    </div>
+  </section>
 
   <div class="toolbar-wrap">
     <nav class="toolbar" aria-label="Event filters">
@@ -390,7 +423,7 @@
           <a class="source" href="https://www.roundmountaincidermill.com/live-music/" target="_blank" rel="noopener">Official schedule ↗</a>
         </article>
         <article class="venue-card" data-day="Friday" data-tags="music character">
-          <div class="venue-top"><div><h3 class="venue-name">Sundown Honky Tonk</h3><p class="venue-area">East Austin</p></div></div>
+          <div class="venue-top"><div><h3 class="venue-name">Sundown Honky Tonk</h3><p class="venue-area">Llano</p></div></div>
           <div class="chips"><span class="chip">music</span><span class="chip">character</span></div>
           <ul class="events"><li><span class="time">8:00–11:00 PM</span> — Gus Clark. Ticket and age information were not stated.</li></ul>
           <a class="source" href="https://www.sundownhonkytonk.com/live-music" target="_blank" rel="noopener">Official schedule ↗</a>
@@ -449,7 +482,7 @@
           <a class="source" href="https://ironwolfranch.com/events/" target="_blank" rel="noopener">Official schedule ↗</a>
         </article>
         <article class="venue-card" data-day="Saturday" data-tags="music">
-          <div class="venue-top"><div><h3 class="venue-name">Sundown Honky Tonk</h3><p class="venue-area">East Austin</p></div></div>
+          <div class="venue-top"><div><h3 class="venue-name">Sundown Honky Tonk</h3><p class="venue-area">Llano</p></div></div>
           <div class="chips"><span class="chip">music</span></div>
           <ul class="events"><li><span class="time">8:00–11:00 PM</span> — David Miner.</li></ul>
           <a class="source" href="https://www.sundownhonkytonk.com/live-music" target="_blank" rel="noopener">Official schedule ↗</a>
@@ -610,7 +643,7 @@
       {day:"Friday",venue:"Poodie’s Hilltop Roadhouse",area:"Spicewood",tags:["music","character"],featured:true,items:["9:30 PM|Gary P. Nunn. Advance ticket link available on the venue calendar."],url:"https://poodies.net/calendar"},
       {day:"Friday",venue:"Jo’s Coffee",area:"South Congress",tags:["SoCo","Christmas","community"],items:["Ongoing through Friday|Ho Ho Jo’s toy drive at Texas Jo’s locations. Bring a new, unwrapped toy."],url:"https://www.joscoffee.com/events"},
       {day:"Friday",venue:"Round Mountain Cider Mill",area:"Round Mountain",tags:["free","community"],items:["5:00–8:00 PM|Mah Jong open play."],url:"https://www.roundmountaincidermill.com/live-music/"},
-      {day:"Friday",venue:"Sundown Honky Tonk",area:"East Austin",tags:["music","character"],items:["8:00–11:00 PM|Gus Clark. Ticket and age information were not stated."],url:"https://www.sundownhonkytonk.com/live-music"},
+      {day:"Friday",venue:"Sundown Honky Tonk",area:"Llano",tags:["music","character"],items:["8:00–11:00 PM|Gus Clark. Ticket and age information were not stated."],url:"https://www.sundownhonkytonk.com/live-music"},
       {day:"Friday",venue:"Saxon Pub",area:"South Lamar",tags:["music"],items:["6:00 PM|TG BAD.","8:00 PM|Del Castillo Trio.","10:00 PM|Mike Zito."],url:"https://thesaxonpub.com/events/"},
       {day:"Friday",venue:"Broken Spoke",area:"South Lamar",tags:["dance","music","all ages"],items:["6:00–8:00 PM|Lee Mathis in the restaurant.","8:00–9:00 PM|Two-step lesson.","9:00 PM|The Wagoneers with Monte Warden in the dancehall. Minors are preferred with a parent."],url:"https://www.brokenspokeaustintx.net/events-calendar"},
       {day:"Friday",venue:"Elephant Room",area:"Downtown",tags:["jazz","21+"],items:["6:00 PM|Summer Trio.","9:00 PM|Red Young TENOR MADNESS."],url:"https://elephantroom.com/calendar"},
@@ -620,7 +653,7 @@
 
       {day:"Saturday",venue:"Round Mountain Cider Mill",area:"Round Mountain",tags:["Christmas","family","free","music"],featured:true,items:["5:00–10:00 PM|Christmas Extravaganza with Suede."],url:"https://www.roundmountaincidermill.com/live-music/"},
       {day:"Saturday",venue:"Iron Wolf Ranch & Distillery",area:"Spicewood",tags:["Christmas","market","music"],items:["Time not published|Christmas Bazaar Sip N Shop with holiday vendors and live music. Cost and age policy were not published."],url:"https://ironwolfranch.com/events/"},
-      {day:"Saturday",venue:"Sundown Honky Tonk",area:"East Austin",tags:["music"],items:["8:00–11:00 PM|David Miner."],url:"https://www.sundownhonkytonk.com/live-music"},
+      {day:"Saturday",venue:"Sundown Honky Tonk",area:"Llano",tags:["music"],items:["8:00–11:00 PM|David Miner."],url:"https://www.sundownhonkytonk.com/live-music"},
       {day:"Saturday",venue:"Saxon Pub",area:"South Lamar",tags:["music"],items:["4:00 PM|Lost Austin Band.","6:00 PM|Texas Women Songwriters Dolly Parton Tribute.","8:00 PM|The Last Jimenez.","10:00 PM|Bruce Robison."],url:"https://thesaxonpub.com/events/"},
       {day:"Saturday",venue:"Broken Spoke",area:"South Lamar",tags:["dance","music"],items:["6:00–8:00 PM|Silverheels in the restaurant.","8:00–9:00 PM|Two-step lesson.","9:00 PM|Matt Mercado in the dancehall."],url:"https://www.brokenspokeaustintx.net/events-calendar"},
       {day:"Saturday",venue:"Elephant Room",area:"Downtown",tags:["jazz","21+"],items:["9:00 PM|Michael Malone NUJAZZSWING."],url:"https://elephantroom.com/calendar"},
@@ -665,7 +698,8 @@
       const dayOK = state.day === "All" || e.day === state.day;
       const tagOK = state.tag === "All" || e.tags.some(t => t.toLowerCase() === state.tag.toLowerCase());
       const haystack = [e.day, e.venue, e.area, ...e.tags, ...e.items].join(" ").toLowerCase();
-      return dayOK && tagOK && haystack.includes(state.query.toLowerCase());
+      const locationOK = !window.eventRadiusFilter || window.eventRadiusFilter(e);
+      return dayOK && tagOK && locationOK && haystack.includes(state.query.toLowerCase());
     }
 
     function renderCard(e) {
@@ -715,5 +749,7 @@
     document.getElementById("clear").addEventListener("click", () => { state.day = "All"; state.tag = "All"; state.query = ""; search.value = ""; render(); });
     render();
   </script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="location-filter.js"></script>
 </body>
 </html>

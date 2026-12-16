@@ -86,6 +86,8 @@
   let circle = null;
   let centerMarker = null;
   let venueLayer = null;
+  let mapUpdateFrame = null;
+  let mapLayoutTimers = [];
 
   function filteredEvents() {
     return events.filter(event => typeof matches === "function" ? matches(event) : isWithinRadius(event));
@@ -93,12 +95,51 @@
 
   function initializeMap() {
     if (map || typeof L === "undefined") return;
-    map = L.map("eventMap", { scrollWheelZoom: false }).setView([locationState.center.lat, locationState.center.lon], 7);
+    const container = document.getElementById("eventMap");
+    map = L.map(container, {
+      scrollWheelZoom: false,
+      preferCanvas: true,
+      fadeAnimation: false,
+      zoomAnimation: false,
+      markerZoomAnimation: false
+    }).setView([locationState.center.lat, locationState.center.lon], 7);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
+      updateWhenIdle: true,
+      keepBuffer: 3,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
     venueLayer = L.layerGroup().addTo(map);
+
+    if ("ResizeObserver" in window) {
+      const resizeObserver = new ResizeObserver(entries => {
+        const box = entries[0]?.contentRect;
+        if (box?.width > 0 && box?.height > 0) scheduleMapLayout();
+      });
+      resizeObserver.observe(container);
+    }
+  }
+
+  function fitMapToCircle() {
+    if (!map || !circle || !mapDetails.open) return;
+    map.invalidateSize({ pan: false, animate: false });
+    map.fitBounds(circle.getBounds(), { padding: [18, 18], maxZoom: 11, animate: false });
+  }
+
+  function scheduleMapLayout() {
+    mapLayoutTimers.forEach(clearTimeout);
+    mapLayoutTimers = [0, 120, 350, 800].map(delay => setTimeout(() => {
+      requestAnimationFrame(fitMapToCircle);
+    }, delay));
+  }
+
+  function requestMapUpdate() {
+    if (!mapDetails.open) return;
+    if (mapUpdateFrame) cancelAnimationFrame(mapUpdateFrame);
+    mapUpdateFrame = requestAnimationFrame(() => {
+      mapUpdateFrame = null;
+      updateMap();
+    });
   }
 
   function updateMap() {
@@ -138,8 +179,7 @@
       }).addTo(venueLayer).bindPopup(`<strong>${escapeForPopup(item.venue)}</strong><br>${escapeForPopup(item.area)}<br>${item.count} matching listing${item.count === 1 ? "" : "s"}`);
     });
 
-    map.fitBounds(circle.getBounds(), { padding: [18, 18], maxZoom: 11 });
-    setTimeout(() => map.invalidateSize(), 0);
+    scheduleMapLayout();
   }
 
   function updateStatus(message, isError = false) {
@@ -161,7 +201,7 @@
     window.eventRadiusFilter = isWithinRadius;
     if (typeof render === "function") render();
     updateStatus();
-    updateMap();
+    requestMapUpdate();
   }
 
   async function geocode(query) {
@@ -220,10 +260,14 @@
     );
   });
 
-  mapDetails.addEventListener("toggle", updateMap);
+  mapDetails.addEventListener("toggle", () => {
+    if (mapDetails.open) requestMapUpdate();
+  });
+  window.addEventListener("resize", scheduleMapLayout, { passive: true });
+  window.addEventListener("orientationchange", scheduleMapLayout, { passive: true });
   const observer = new MutationObserver(() => {
     updateStatus();
-    updateMap();
+    requestMapUpdate();
   });
   observer.observe(document.getElementById("eventsRoot"), { childList: true, subtree: false });
 

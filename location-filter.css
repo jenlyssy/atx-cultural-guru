@@ -89,6 +89,14 @@
   font-weight: 750;
 }
 
+.location-limit {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.location-limit strong { color: var(--navy); }
+
 .location-status.error { color: #9b2f24; }
 
 .map-details {

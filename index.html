@@ -677,7 +677,23 @@
     const dayNav = document.getElementById("dayNav");
     const tagNav = document.getElementById("tagNav");
     const search = document.getElementById("search");
-    const allTags = ["All", "SoCo", "music", "dance", "jazz", "Christmas", "free", "family", "benefit"];
+    const preferredTagOrder = [
+      "SoCo", "music", "nightlife", "dance", "comedy", "theatre", "musical", "ballet", "opera",
+      "orchestra", "classical", "art", "museum", "books", "literary", "talk", "lecture", "workshop",
+      "maker", "craft", "history", "heritage", "culture", "faith", "festival", "fair", "parade", "market",
+      "pop-up", "food", "restaurant", "car show", "expo", "tour", "outdoor", "nature", "gardening",
+      "wellness", "community", "civic", "family", "kids", "teens", "seasonal", "Christmas", "free", "benefit"
+    ];
+    const discoveredTags = [...new Set(events.flatMap(event => event.tags))];
+    const discoveredByLowercase = new Map(discoveredTags.map(tag => [tag.toLowerCase(), tag]));
+    const orderedTags = preferredTagOrder
+      .map(tag => discoveredByLowercase.get(tag.toLowerCase()))
+      .filter(Boolean);
+    const orderedKeys = new Set(orderedTags.map(tag => tag.toLowerCase()));
+    const remainingTags = discoveredTags
+      .filter(tag => !orderedKeys.has(tag.toLowerCase()))
+      .sort((a, b) => a.localeCompare(b));
+    const allTags = ["All", ...orderedTags, ...remainingTags];
 
     function button(label, type) {
       const b = document.createElement("button");

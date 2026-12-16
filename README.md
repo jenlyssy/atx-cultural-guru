@@ -7,7 +7,7 @@ The public site contains only public event information. Personal calendars, atte
 ## Publishing
 
 - `index.html` is the complete standalone site.
-- A push to `main` deploys the site through GitHub Pages.
+- A push to `main` deploys the site from the repository root through GitHub Pages.
 - The page remains readable when JavaScript is unavailable; JavaScript adds search and filtering.
 
 ## Privacy boundary

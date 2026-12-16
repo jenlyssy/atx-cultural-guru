@@ -100,7 +100,7 @@
       padding: 20px 20px 18px;
       box-shadow: var(--shadow);
     }
-    .venue-card.featured { border-left-color: var(--coral); background: linear-gradient(180deg, #fffaf5, var(--paper)); }
+    .venue-card.featured { order: -1; border-left-color: var(--coral); background: linear-gradient(180deg, #fffaf5, var(--paper)); }
     .venue-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
     .venue-name { margin: 0; font-size: 1.23rem; line-height: 1.2; color: var(--navy); font-weight: 900; }
     .star { color: var(--gold); font-size: 1.25rem; }
@@ -673,7 +673,9 @@
       const filtered = events.filter(matches);
       root.replaceChildren();
       DAYS.forEach(day => {
-        const rows = filtered.filter(e => e.day === day);
+        const rows = filtered
+          .filter(e => e.day === day)
+          .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
         if (!rows.length) return;
         const section = document.createElement("section");
         section.className = "day-section";

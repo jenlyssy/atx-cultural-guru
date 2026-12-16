@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#16324f">
+  <title>Austin + Hill Country Events | Dec 14–20, 2026</title>
+  <style>
+    :root {
+      --ink: #162230;
+      --muted: #687483;
+      --navy: #16324f;
+      --navy-2: #244f70;
+      --coral: #e66a4e;
+      --gold: #dcae52;
+      --cream: #f8f4ec;
+      --paper: #fffdf9;
+      --sage: #dce8df;
+      --line: #e3ddd2;
+      --shadow: 0 12px 32px rgba(22, 50, 79, .10);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    button, input { font: inherit; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: white;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(220,174,82,.28), transparent 27%),
+        radial-gradient(circle at 8% 90%, rgba(230,106,78,.25), transparent 30%),
+        linear-gradient(135deg, #102a43 0%, #163e5d 58%, #285e78 100%);
+      padding: 48px 20px 40px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .14;
+      background-image: linear-gradient(115deg, transparent 25%, rgba(255,255,255,.18) 25%, rgba(255,255,255,.18) 26%, transparent 26%);
+      background-size: 52px 52px;
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 960px; margin: auto; }
+    .eyebrow { letter-spacing: .16em; text-transform: uppercase; font-size: .76rem; font-weight: 800; color: #f5d99c; }
+    h1 { margin: 10px 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.25rem, 7vw, 4.8rem); line-height: .98; max-width: 780px; }
+    .hero-copy { max-width: 720px; font-size: 1.05rem; color: rgba(255,255,255,.86); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .hero-pill { border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.10); padding: 8px 12px; border-radius: 999px; font-size: .88rem; }
+
+    .toolbar-wrap { position: sticky; top: 0; z-index: 20; background: rgba(248,244,236,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .toolbar { max-width: 960px; margin: auto; padding: 13px 16px 12px; }
+    .days { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
+    .day-btn, .tag-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 8px 13px;
+      white-space: nowrap;
+      cursor: pointer;
+      font-weight: 750;
+    }
+    .day-btn.active, .tag-btn.active { background: var(--navy); color: white; border-color: var(--navy); }
+    .tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+    .search { width: 100%; border: 1px solid var(--line); background: white; border-radius: 12px; padding: 11px 13px; color: var(--ink); outline: none; }
+    .search:focus { border-color: var(--navy-2); box-shadow: 0 0 0 3px rgba(36,79,112,.12); }
+    .clear { border: 0; background: transparent; color: var(--coral); font-weight: 800; cursor: pointer; }
+    .tags { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; }
+    .tag-btn { font-size: .82rem; padding: 6px 10px; }
+
+    main { max-width: 960px; margin: auto; padding: 30px 16px 72px; }
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 34px; }
+    .metric { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 6px 16px rgba(22,50,79,.05); }
+    .metric strong { display: block; font-size: 1.45rem; color: var(--navy); }
+    .metric span { color: var(--muted); font-size: .85rem; }
+
+    .day-section { margin: 0 0 44px; scroll-margin-top: 150px; }
+    .day-header { display: flex; align-items: baseline; gap: 12px; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 2px solid var(--navy); }
+    .day-header h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; color: var(--navy); font-size: clamp(1.7rem, 5vw, 2.4rem); }
+    .day-header span { color: var(--muted); font-weight: 700; }
+    .venue-list { display: grid; gap: 16px; }
+    .venue-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--navy-2);
+      border-radius: var(--radius);
+      padding: 20px 20px 18px;
+      box-shadow: var(--shadow);
+    }
+    .venue-card.featured { border-left-color: var(--coral); background: linear-gradient(180deg, #fffaf5, var(--paper)); }
+    .venue-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .venue-name { margin: 0; font-size: 1.23rem; line-height: 1.2; color: var(--navy); font-weight: 900; }
+    .star { color: var(--gold); font-size: 1.25rem; }
+    .venue-area { margin: 5px 0 0; color: var(--muted); font-size: .9rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 13px; }
+    .chip { background: var(--sage); color: #284737; padding: 4px 8px; border-radius: 999px; font-size: .74rem; font-weight: 800; text-transform: capitalize; }
+    .events { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .events li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .events li:last-child { border-bottom: 0; padding-bottom: 4px; }
+    .time { font-weight: 900; color: var(--navy); }
+    .source { display: inline-flex; align-items: center; gap: 6px; margin-top: 13px; color: var(--coral); font-size: .87rem; font-weight: 850; text-decoration: none; }
+    .source:hover { text-decoration: underline; }
+
+    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-top: 20px; box-shadow: var(--shadow); }
+    .panel h2 { margin: 0 0 12px; color: var(--navy); font-family: Georgia, "Times New Roman", serif; }
+    .weather-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .weather-day { background: #eef4f6; border-radius: 12px; padding: 12px; }
+    .weather-day strong { display: block; color: var(--navy); }
+    details { border-top: 1px solid var(--line); padding: 13px 0 0; margin-top: 13px; }
+    summary { cursor: pointer; font-weight: 900; color: var(--navy); }
+    .status-grid { display: grid; gap: 12px; margin-top: 14px; }
+    .status { border-radius: 12px; padding: 14px; background: #f5f2eb; }
+    .status strong { display: block; margin-bottom: 5px; }
+    .empty { display: none; text-align: center; padding: 50px 20px; color: var(--muted); }
+    footer { background: var(--navy); color: rgba(255,255,255,.78); padding: 28px 20px; text-align: center; font-size: .86rem; }
+
+    @media (max-width: 650px) {
+      .hero { padding-top: 38px; }
+      .summary { grid-template-columns: 1fr; }
+      .metric { display: flex; align-items: baseline; gap: 10px; }
+      .metric strong { font-size: 1.2rem; }
+      .weather-grid { grid-template-columns: repeat(2, 1fr); }
+      .venue-card { padding: 17px 16px 15px; border-radius: 16px; }
+      .tools { grid-template-columns: 1fr auto; }
+    }
+    @media print {
+      .toolbar-wrap { display: none; }
+      .hero { background: white; color: var(--ink); padding: 20px 0; }
+      .hero-copy, .hero-pill { color: var(--ink); }
+      main { max-width: none; padding: 0; }
+      .venue-card, .panel, .metric { break-inside: avoid; box-shadow: none; }
+      .source { color: var(--ink); }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Celeste’s weekly field guide</div>
+      <h1>Austin + Hill Country Events</h1>
+      <p class="hero-copy">A complete, searchable week of live music, dance, culture, markets, comedy, family outings, and Christmas happenings—organized once, by day and venue.</p>
+      <div class="hero-meta">
+        <span class="hero-pill">December 14–20, 2026</span>
+        <span class="hero-pill">Spicewood → Austin → Hill Country</span>
+        <span class="hero-pill">⭐ = especially FOMO-worthy</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar-wrap">
+    <nav class="toolbar" aria-label="Event filters">
+      <div class="days" id="dayNav"></div>
+      <div class="tools">
+        <input class="search" id="search" type="search" placeholder="Search venues, artists, neighborhoods…" aria-label="Search events">
+        <button class="clear" id="clear" type="button">Reset</button>
+      </div>
+      <div class="tags" id="tagNav"></div>
+    </nav>
+  </div>
+
+  <main>
+    <section class="summary" aria-label="Report summary">
+      <div class="metric"><strong id="eventCount">97</strong><span>event listings</span></div>
+      <div class="metric"><strong id="venueCount">51</strong><span>venue-day blocks</span></div>
+      <div class="metric"><strong>7 days</strong><span>in one clean view</span></div>
+    </section>
+
+    <noscript><section class="panel"><strong>Phone-safe view:</strong> All events are shown below. Search and filters require a full browser, but the listings and official links do not.</section></noscript>
+    <div id="eventsRoot">
+    <section class="day-section" id="monday">
+      <div class="day-header"><h2>Monday</h2><span>Dec 14</span></div>
+      <div class="venue-list">
+        <article class="venue-card" data-day="Monday" data-tags="music character">
+          <div class="venue-top"><div><h3 class="venue-name">Poodie’s Hilltop Roadhouse</h3><p class="venue-area">Spicewood</p></div></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">character</span></div>
+          <ul class="events"><li><span class="time">6:30 PM</span> — Tate Mayeux hosts Gabe Wootton for the Songwriters Showcase.</li></ul>
+          <a class="source" href="https://poodies.net/calendar" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Monday" data-tags="music character">
+          <div class="venue-top"><div><h3 class="venue-name">Saxon Pub</h3><p class="venue-area">South Lamar</p></div></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">character</span></div>
+          <ul class="events"><li><span class="time">6:00 PM</span> — Pat Byrne.</li><li><span class="time">8:30 PM</span> — Lonelyland.</li></ul>
+          <a class="source" href="https://thesaxonpub.com/events/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Monday" data-tags="jazz 21+">
+          <div class="venue-top"><div><h3 class="venue-name">Elephant Room</h3><p class="venue-area">Downtown</p></div></div>
+          <div class="chips"><span class="chip">jazz</span><span class="chip">21+</span></div>
+          <ul class="events"><li><span class="time">7:00 PM</span> — Austin Jazz Band.</li><li><span class="time">9:00 PM</span> — Jazz Jam hosted by Paul Deemer.</li></ul>
+          <a class="source" href="https://elephantroom.com/calendar" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Monday" data-tags="music free Hill Country">
+          <div class="venue-top"><div><h3 class="venue-name">Gruene Hall</h3><p class="venue-area">Gruene</p></div></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">free</span><span class="chip">Hill Country</span></div>
+          <ul class="events"><li><span class="time">6:00–9:00 PM</span> — Chris Ruest.</li></ul>
+          <a class="source" href="https://gruenehall.com/calendar/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+      </div>
+    </section>
+    <section class="day-section" id="tuesday">
+      <div class="day-header"><h2>Tuesday</h2><span>Dec 15</span></div>
+      <div class="venue-list">
+        <article class="venue-card featured" data-day="Tuesday" data-tags="Christmas concert">
+          <div class="venue-top"><div><h3 class="venue-name">Moody Center</h3><p class="venue-area">Central Austin</p></div><span class="star" aria-label="Featured event">★</span></div>
+          <div class="chips"><span class="chip">Christmas</span><span class="chip">concert</span></div>
+          <ul class="events"><li><span class="time">Time on event page</span> — Pentatonix — Christmas in the City Tour. Confirm ticket availability and age policy.</li></ul>
+          <a class="source" href="https://moodycenteratx.com/event/pentatonix26/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Tuesday" data-tags="dance music">
+          <div class="venue-top"><div><h3 class="venue-name">Sagebrush</h3><p class="venue-area">South Austin</p></div></div>
+          <div class="chips"><span class="chip">dance</span><span class="chip">music</span></div>
+          <ul class="events"><li><span class="time">6:00 PM</span> — Beginner two-step lesson.</li><li><span class="time">7:00 PM</span> — Intermediate two-step lesson.</li><li><span class="time">8:00–11:00 PM</span> — Hayden Butler. $10 cash.</li></ul>
+          <a class="source" href="https://sagebrushaustin.com/events" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Tuesday" data-tags="music character">
+          <div class="venue-top"><div><h3 class="venue-name">Poodie’s Hilltop Roadhouse</h3><p class="venue-area">Spicewood</p></div></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">character</span></div>
+          <ul class="events"><li><span class="time">5:00 PM</span> — Troubadillos.</li></ul>
+          <a class="source" href="https://poodies.net/calendar" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Tuesday" data-tags="music">
+          <div class="venue-top"><div><h3 class="venue-name">Saxon Pub</h3><p class="venue-area">South Lamar</p></div></div>
+          <div class="chips"><span class="chip">music</span></div>
+          <ul class="events"><li><span class="time">6:00 PM</span> — David Grissom.</li><li><span class="time">8:00 PM</span> — Dave Scher.</li><li><span class="time">10:00 PM</span> — Tunesmiths Tuesdays.</li></ul>
+          <a class="source" href="https://thesaxonpub.com/events/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Tuesday" data-tags="music dance">
+          <div class="venue-top"><div><h3 class="venue-name">Broken Spoke</h3><p class="venue-area">South Lamar</p></div></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">dance</span></div>
+          <ul class="events"><li><span class="time">6:00–8:00 PM</span> — Matt Mouton in the restaurant.</li><li><span class="time">8:00 PM</span> — Weldon Henson in the dancehall.</li></ul>
+          <a class="source" href="https://www.brokenspokeaustintx.net/events-calendar" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Tuesday" data-tags="jazz 21+">
+          <div class="venue-top"><div><h3 class="venue-name">Elephant Room</h3><p class="venue-area">Downtown</p></div></div>
+          <div class="chips"><span class="chip">jazz</span><span class="chip">21+</span></div>
+          <ul class="events"><li><span class="time">6:00 PM</span> — Mitch Watkins Trio.</li><li><span class="time">9:00 PM</span> — Demetries Thornton Quintet.</li></ul>
+          <a class="source" href="https://elephantroom.com/calendar" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+      </div>
+    </section>
+    <section class="day-section" id="wednesday">
+      <div class="day-header"><h2>Wednesday</h2><span>Dec 16</span></div>
+      <div class="venue-list">
+        <article class="venue-card" data-day="Wednesday" data-tags="dance music">
+          <div class="venue-top"><div><h3 class="venue-name">Sagebrush</h3><p class="venue-area">South Austin</p></div></div>
+          <div class="chips"><span class="chip">dance</span><span class="chip">music</span></div>
+          <ul class="events"><li><span class="time">6:00 PM</span> — Advanced two-step lesson.</li><li><span class="time">7:00 PM</span> — Intermediate two-step lesson.</li><li><span class="time">8:00–11:00 PM</span> — Theo Lawrence. $10 cash.</li></ul>
+          <a class="source" href="https://sagebrushaustin.com/events" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Wednesday" data-tags="open mic music">
+          <div class="venue-top"><div><h3 class="venue-name">Poodie’s Hilltop Roadhouse</h3><p class="venue-area">Spicewood</p></div></div>
+          <div class="chips"><span class="chip">open mic</span><span class="chip">music</span></div>
+          <ul class="events"><li><span class="time">8:00 PM</span> — No Bad Wednesdays Open Mic.</li></ul>
+          <a class="source" href="https://poodies.net/calendar" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Wednesday" data-tags="dance music">
+          <div class="venue-top"><div><h3 class="venue-name">Broken Spoke</h3><p class="venue-area">South Lamar</p></div></div>
+          <div class="chips"><span class="chip">dance</span><span class="chip">music</span></div>
+          <ul class="events"><li><span class="time">6:00–8:00 PM</span> — Manny Velazquez in the restaurant.</li><li><span class="time">8:00–9:00 PM</span> — Two-step lesson.</li><li><span class="time">9:00 PM</span> — Michael Monroe Goodman in the dancehall.</li></ul>
+          <a class="source" href="https://www.brokenspokeaustintx.net/events-calendar" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Wednesday" data-tags="jazz 21+">
+          <div class="venue-top"><div><h3 class="venue-name">Elephant Room</h3><p class="venue-area">Downtown</p></div></div>
+          <div class="chips"><span class="chip">jazz</span><span class="chip">21+</span></div>
+          <ul class="events"><li><span class="time">6:00 PM</span> — Carolyn Trowbridge Trio.</li><li><span class="time">9:00 PM</span> — MONSTER Big Band.</li></ul>
+          <a class="source" href="https://elephantroom.com/calendar" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Wednesday" data-tags="music free Hill Country">
+          <div class="venue-top"><div><h3 class="venue-name">Gruene Hall</h3><p class="venue-area">Gruene</p></div></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">free</span><span class="chip">Hill Country</span></div>
+          <ul class="events"><li><span class="time">6:00–9:00 PM</span> — Tony Taylor.</li></ul>
+          <a class="source" href="https://gruenehall.com/calendar/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+      </div>
+    </section>
+    <section class="day-section" id="thursday">
+      <div class="day-header"><h2>Thursday</h2><span>Dec 17</span></div>
+      <div class="venue-list">
+        <article class="venue-card" data-day="Thursday" data-tags="SoCo music restaurant">
+          <div class="venue-top"><div><h3 class="venue-name">Güero’s Oak Garden</h3><p class="venue-area">South Congress</p></div></div>
+          <div class="chips"><span class="chip">SoCo</span><span class="chip">music</span><span class="chip">restaurant</span></div>
+          <ul class="events"><li><span class="time">6:00–8:00 PM</span> — Dan Whitaker. Cost and age policy were not stated.</li></ul>
+          <a class="source" href="https://gueros.com/events/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Thursday" data-tags="dance music">
+          <div class="venue-top"><div><h3 class="venue-name">Sagebrush</h3><p class="venue-area">South Austin</p></div></div>
+          <div class="chips"><span class="chip">dance</span><span class="chip">music</span></div>
+          <ul class="events"><li><span class="time">7:00 PM</span> — Beginner Hill Country two-step lesson.</li><li><span class="time">8:00 PM</span> — Western Fidelity: Joe Ely (1978).</li><li><span class="time">9:00 PM</span> — Western Infidelity. $10 cash.</li></ul>
+          <a class="source" href="https://sagebrushaustin.com/events" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Thursday" data-tags="music">
+          <div class="venue-top"><div><h3 class="venue-name">Poodie’s Hilltop Roadhouse</h3><p class="venue-area">Spicewood</p></div></div>
+          <div class="chips"><span class="chip">music</span></div>
+          <ul class="events"><li><span class="time">8:00 PM</span> — Dukes of the Hill Country.</li></ul>
+          <a class="source" href="https://poodies.net/calendar" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Thursday" data-tags="music">
+          <div class="venue-top"><div><h3 class="venue-name">Saxon Pub</h3><p class="venue-area">South Lamar</p></div></div>
+          <div class="chips"><span class="chip">music</span></div>
+          <ul class="events"><li><span class="time">6:00 PM</span> — PAACK.</li><li><span class="time">8:00 PM</span> — Patrice Pike Band.</li><li><span class="time">10:00 PM</span> — Austin Mayse Family Night.</li></ul>
+          <a class="source" href="https://thesaxonpub.com/events/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Thursday" data-tags="dance music all ages">
+          <div class="venue-top"><div><h3 class="venue-name">Broken Spoke</h3><p class="venue-area">South Lamar</p></div></div>
+          <div class="chips"><span class="chip">dance</span><span class="chip">music</span><span class="chip">all ages</span></div>
+          <ul class="events"><li><span class="time">6:00–8:00 PM</span> — Tracie Lynn in the restaurant.</li><li><span class="time">8:00–9:00 PM</span> — Two-step lesson.</li><li><span class="time">9:00 PM</span> — Chaparral with Jeff Hughes in the dancehall. Minors are preferred with a parent.</li></ul>
+          <a class="source" href="https://www.brokenspokeaustintx.net/events-calendar" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Thursday" data-tags="jazz 21+">
+          <div class="venue-top"><div><h3 class="venue-name">Elephant Room</h3><p class="venue-area">Downtown</p></div></div>
+          <div class="chips"><span class="chip">jazz</span><span class="chip">21+</span></div>
+          <ul class="events"><li><span class="time">6:00 PM</span> — Sarah Sharp Quintet.</li><li><span class="time">9:00 PM</span> — Tony Bray Quintet.</li></ul>
+          <a class="source" href="https://elephantroom.com/calendar" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Thursday" data-tags="music concert">
+          <div class="venue-top"><div><h3 class="venue-name">Mohawk</h3><p class="venue-area">Red River</p></div></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">concert</span></div>
+          <ul class="events"><li><span class="time">Time on ticket page</span> — The Lemon Twigs, presented by KUTX and Resound. Ticket feed: $15 + $1.20 fee; confirm age policy.</li></ul>
+          <a class="source" href="https://mohawkaustin.com/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card featured" data-day="Thursday" data-tags="music Hill Country">
+          <div class="venue-top"><div><h3 class="venue-name">Gruene Hall</h3><p class="venue-area">Gruene</p></div><span class="star" aria-label="Featured event">★</span></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">Hill Country</span></div>
+          <ul class="events"><li><span class="time">7:00 PM</span> — Doors.</li><li><span class="time">8:00 PM</span> — Ashton Naylor and Colton Mortensen.</li><li><span class="time">9:30 PM</span> — William Clark Green acoustic Good Time Tour. $25.</li></ul>
+          <a class="source" href="https://gruenehall.com/calendar/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+      </div>
+    </section>
+    <section class="day-section" id="friday">
+      <div class="day-header"><h2>Friday</h2><span>Dec 18</span></div>
+      <div class="venue-list">
+        <article class="venue-card featured" data-day="Friday" data-tags="benefit music">
+          <div class="venue-top"><div><h3 class="venue-name">Sagebrush</h3><p class="venue-area">South Austin</p></div><span class="star" aria-label="Featured event">★</span></div>
+          <div class="chips"><span class="chip">benefit</span><span class="chip">music</span></div>
+          <ul class="events"><li><span class="time">5:00–8:00 PM</span> — Blaze Foley’s 77th birthday matinee, hosted by George Ensle with guests. $10 cash; partial Central Texas Food Bank benefit.</li><li><span class="time">9:00 PM</span> — Doors for Dead Eye.</li><li><span class="time">9:30 PM–12:30 AM</span> — Dead Eye.</li></ul>
+          <a class="source" href="https://sagebrushaustin.com/events" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card featured" data-day="Friday" data-tags="music character">
+          <div class="venue-top"><div><h3 class="venue-name">Poodie’s Hilltop Roadhouse</h3><p class="venue-area">Spicewood</p></div><span class="star" aria-label="Featured event">★</span></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">character</span></div>
+          <ul class="events"><li><span class="time">9:30 PM</span> — Gary P. Nunn. Advance ticket link available on the venue calendar.</li></ul>
+          <a class="source" href="https://poodies.net/calendar" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Friday" data-tags="free community">
+          <div class="venue-top"><div><h3 class="venue-name">Round Mountain Cider Mill</h3><p class="venue-area">Round Mountain</p></div></div>
+          <div class="chips"><span class="chip">free</span><span class="chip">community</span></div>
+          <ul class="events"><li><span class="time">5:00–8:00 PM</span> — Mah Jong open play.</li></ul>
+          <a class="source" href="https://www.roundmountaincidermill.com/live-music/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Friday" data-tags="music character">
+          <div class="venue-top"><div><h3 class="venue-name">Sundown Honky Tonk</h3><p class="venue-area">East Austin</p></div></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">character</span></div>
+          <ul class="events"><li><span class="time">8:00–11:00 PM</span> — Gus Clark. Ticket and age information were not stated.</li></ul>
+          <a class="source" href="https://www.sundownhonkytonk.com/live-music" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Friday" data-tags="music">
+          <div class="venue-top"><div><h3 class="venue-name">Saxon Pub</h3><p class="venue-area">South Lamar</p></div></div>
+          <div class="chips"><span class="chip">music</span></div>
+          <ul class="events"><li><span class="time">6:00 PM</span> — TG BAD.</li><li><span class="time">8:00 PM</span> — Del Castillo Trio.</li><li><span class="time">10:00 PM</span> — Mike Zito.</li></ul>
+          <a class="source" href="https://thesaxonpub.com/events/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Friday" data-tags="dance music all ages">
+          <div class="venue-top"><div><h3 class="venue-name">Broken Spoke</h3><p class="venue-area">South Lamar</p></div></div>
+          <div class="chips"><span class="chip">dance</span><span class="chip">music</span><span class="chip">all ages</span></div>
+          <ul class="events"><li><span class="time">6:00–8:00 PM</span> — Lee Mathis in the restaurant.</li><li><span class="time">8:00–9:00 PM</span> — Two-step lesson.</li><li><span class="time">9:00 PM</span> — The Wagoneers with Monte Warden in the dancehall. Minors are preferred with a parent.</li></ul>
+          <a class="source" href="https://www.brokenspokeaustintx.net/events-calendar" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Friday" data-tags="jazz 21+">
+          <div class="venue-top"><div><h3 class="venue-name">Elephant Room</h3><p class="venue-area">Downtown</p></div></div>
+          <div class="chips"><span class="chip">jazz</span><span class="chip">21+</span></div>
+          <ul class="events"><li><span class="time">6:00 PM</span> — Summer Trio.</li><li><span class="time">9:00 PM</span> — Red Young TENOR MADNESS.</li></ul>
+          <a class="source" href="https://elephantroom.com/calendar" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Friday" data-tags="music concert">
+          <div class="venue-top"><div><h3 class="venue-name">Mohawk</h3><p class="venue-area">Red River</p></div></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">concert</span></div>
+          <ul class="events"><li><span class="time">Time on ticket page</span> — Mohawk 20th Anniversary with The Sword. Ticket feed: $15 + $1.20 fee; confirm age policy.</li></ul>
+          <a class="source" href="https://mohawkaustin.com/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Friday" data-tags="music Hill Country">
+          <div class="venue-top"><div><h3 class="venue-name">Floore’s Country Store</h3><p class="venue-area">Helotes</p></div></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">Hill Country</span></div>
+          <ul class="events"><li><span class="time">Time on venue page</span> — Henry Merchant with Ronnie and the Redwoods. Confirm ticket and age policy.</li></ul>
+          <a class="source" href="https://liveatfloores.com/upcoming-events/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Friday" data-tags="music Hill Country">
+          <div class="venue-top"><div><h3 class="venue-name">Gruene Hall</h3><p class="venue-area">Gruene</p></div></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">Hill Country</span></div>
+          <ul class="events"><li><span class="time">7:00 PM</span> — Doors.</li><li><span class="time">8:00 PM</span> — Aiden Logsdon and The Outlaws.</li><li><span class="time">9:30 PM</span> — William Clark Green full-band show. $25.</li></ul>
+          <a class="source" href="https://gruenehall.com/calendar/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+      </div>
+    </section>
+    <section class="day-section" id="saturday">
+      <div class="day-header"><h2>Saturday</h2><span>Dec 19</span></div>
+      <div class="venue-list">
+        <article class="venue-card" data-day="Saturday" data-tags="Christmas market music">
+          <div class="venue-top"><div><h3 class="venue-name">Iron Wolf Ranch &amp; Distillery</h3><p class="venue-area">Spicewood</p></div></div>
+          <div class="chips"><span class="chip">Christmas</span><span class="chip">market</span><span class="chip">music</span></div>
+          <ul class="events"><li><span class="time">Time not published</span> — Christmas Bazaar Sip N Shop with holiday vendors and live music. Cost and age policy were not published.</li></ul>
+          <a class="source" href="https://ironwolfranch.com/events/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card featured" data-day="Saturday" data-tags="Christmas family free music">
+          <div class="venue-top"><div><h3 class="venue-name">Round Mountain Cider Mill</h3><p class="venue-area">Round Mountain</p></div><span class="star" aria-label="Featured event">★</span></div>
+          <div class="chips"><span class="chip">Christmas</span><span class="chip">family</span><span class="chip">free</span><span class="chip">music</span></div>
+          <ul class="events"><li><span class="time">5:00–10:00 PM</span> — Christmas Extravaganza with Suede.</li></ul>
+          <a class="source" href="https://www.roundmountaincidermill.com/live-music/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Saturday" data-tags="music">
+          <div class="venue-top"><div><h3 class="venue-name">Sundown Honky Tonk</h3><p class="venue-area">East Austin</p></div></div>
+          <div class="chips"><span class="chip">music</span></div>
+          <ul class="events"><li><span class="time">8:00–11:00 PM</span> — David Miner.</li></ul>
+          <a class="source" href="https://www.sundownhonkytonk.com/live-music" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Saturday" data-tags="music">
+          <div class="venue-top"><div><h3 class="venue-name">Saxon Pub</h3><p class="venue-area">South Lamar</p></div></div>
+          <div class="chips"><span class="chip">music</span></div>
+          <ul class="events"><li><span class="time">4:00 PM</span> — Lost Austin Band.</li><li><span class="time">6:00 PM</span> — Texas Women Songwriters Dolly Parton Tribute.</li><li><span class="time">8:00 PM</span> — The Last Jimenez.</li><li><span class="time">10:00 PM</span> — Bruce Robison.</li></ul>
+          <a class="source" href="https://thesaxonpub.com/events/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Saturday" data-tags="dance music">
+          <div class="venue-top"><div><h3 class="venue-name">Broken Spoke</h3><p class="venue-area">South Lamar</p></div></div>
+          <div class="chips"><span class="chip">dance</span><span class="chip">music</span></div>
+          <ul class="events"><li><span class="time">6:00–8:00 PM</span> — Silverheels in the restaurant.</li><li><span class="time">8:00–9:00 PM</span> — Two-step lesson.</li><li><span class="time">9:00 PM</span> — Matt Mercado in the dancehall.</li></ul>
+          <a class="source" href="https://www.brokenspokeaustintx.net/events-calendar" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Saturday" data-tags="jazz 21+">
+          <div class="venue-top"><div><h3 class="venue-name">Elephant Room</h3><p class="venue-area">Downtown</p></div></div>
+          <div class="chips"><span class="chip">jazz</span><span class="chip">21+</span></div>
+          <ul class="events"><li><span class="time">9:00 PM</span> — Michael Malone NUJAZZSWING.</li></ul>
+          <a class="source" href="https://elephantroom.com/calendar" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Saturday" data-tags="music concert">
+          <div class="venue-top"><div><h3 class="venue-name">Mohawk</h3><p class="venue-area">Red River</p></div></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">concert</span></div>
+          <ul class="events"><li><span class="time">Time on ticket page</span> — Lucy Bedroque. Ticket feed: $15 + $1.20 fee; confirm age policy.</li></ul>
+          <a class="source" href="https://mohawkaustin.com/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Saturday" data-tags="music Hill Country">
+          <div class="venue-top"><div><h3 class="venue-name">Floore’s Country Store</h3><p class="venue-area">Helotes</p></div></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">Hill Country</span></div>
+          <ul class="events"><li><span class="time">Time on venue page</span> — Kolby Cooper with Jaxon Malone. Confirm ticket and age policy.</li></ul>
+          <a class="source" href="https://liveatfloores.com/upcoming-events/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Saturday" data-tags="music free Christmas">
+          <div class="venue-top"><div><h3 class="venue-name">Gruene Hall</h3><p class="venue-area">Gruene</p></div></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">free</span><span class="chip">Christmas</span></div>
+          <ul class="events"><li><span class="time">11:00 AM–1:00 PM</span> — Allan Hendrickson. Free.</li><li><span class="time">1:00–5:00 PM</span> — Bo Phillips. Free.</li><li><span class="time">8:00 PM</span> — Doors for the Jon Wolfe Honky Tonk Holiday Show.</li><li><span class="time">9:00 PM</span> — Trevor Underwood.</li><li><span class="time">10:00 PM</span> — Jon Wolfe. $25.</li></ul>
+          <a class="source" href="https://gruenehall.com/calendar/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+      </div>
+    </section>
+    <section class="day-section" id="sunday">
+      <div class="day-header"><h2>Sunday</h2><span>Dec 20</span></div>
+      <div class="venue-list">
+        <article class="venue-card" data-day="Sunday" data-tags="SoCo music free">
+          <div class="venue-top"><div><h3 class="venue-name">Jo’s Coffee South Congress</h3><p class="venue-area">South Congress</p></div></div>
+          <div class="chips"><span class="chip">SoCo</span><span class="chip">music</span><span class="chip">free</span></div>
+          <ul class="events"><li><span class="time">12:30–3:00 PM</span> — Sinners Brunch with Georgia Parker and Jo’s House Band.</li></ul>
+          <a class="source" href="https://www.joscoffee.com/events" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Sunday" data-tags="market family free music">
+          <div class="venue-top"><div><h3 class="venue-name">Round Mountain Cider Mill</h3><p class="venue-area">Round Mountain</p></div></div>
+          <div class="chips"><span class="chip">market</span><span class="chip">family</span><span class="chip">free</span><span class="chip">music</span></div>
+          <ul class="events"><li><span class="time">12:00–4:00 PM</span> — Vendor Market.</li><li><span class="time">1:00–4:00 PM</span> — Sammy J.</li></ul>
+          <a class="source" href="https://www.roundmountaincidermill.com/live-music/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Sunday" data-tags="dance music">
+          <div class="venue-top"><div><h3 class="venue-name">Sagebrush</h3><p class="venue-area">South Austin</p></div></div>
+          <div class="chips"><span class="chip">dance</span><span class="chip">music</span></div>
+          <ul class="events"><li><span class="time">5:00 PM</span> — Advanced two-step lesson.</li><li><span class="time">6:00 PM</span> — Intermediate two-step lesson.</li><li><span class="time">7:00–10:00 PM</span> — Matt Tedder.</li></ul>
+          <a class="source" href="https://sagebrushaustin.com/events" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Sunday" data-tags="music benefit">
+          <div class="venue-top"><div><h3 class="venue-name">Saxon Pub</h3><p class="venue-area">South Lamar</p></div></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">benefit</span></div>
+          <ul class="events"><li><span class="time">1:00 PM</span> — Purgatory Players Gospel Brunch benefiting the Central Texas Food Bank.</li><li><span class="time">4:30 PM</span> — Grouchy Like Riley.</li><li><span class="time">6:30 PM</span> — The Resentments.</li></ul>
+          <a class="source" href="https://thesaxonpub.com/events/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Sunday" data-tags="jazz 21+">
+          <div class="venue-top"><div><h3 class="venue-name">Elephant Room</h3><p class="venue-area">Downtown</p></div></div>
+          <div class="chips"><span class="chip">jazz</span><span class="chip">21+</span></div>
+          <ul class="events"><li><span class="time">8:00 PM</span> — Mitch Watkins Trio.</li></ul>
+          <a class="source" href="https://elephantroom.com/calendar" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Sunday" data-tags="free all ages dance">
+          <div class="venue-top"><div><h3 class="venue-name">Floore’s Country Store</h3><p class="venue-area">Helotes</p></div></div>
+          <div class="chips"><span class="chip">free</span><span class="chip">all ages</span><span class="chip">dance</span></div>
+          <ul class="events"><li><span class="time">Time on venue page</span> — Dine and Dance with David Miner.</li></ul>
+          <a class="source" href="https://liveatfloores.com/upcoming-events/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Sunday" data-tags="music free Hill Country">
+          <div class="venue-top"><div><h3 class="venue-name">Gruene Hall</h3><p class="venue-area">Gruene</p></div></div>
+          <div class="chips"><span class="chip">music</span><span class="chip">free</span><span class="chip">Hill Country</span></div>
+          <ul class="events"><li><span class="time">11:30 AM–2:30 PM</span> — Dawn and Hawkes.</li><li><span class="time">3:00–6:00 PM</span> — Bret Graham.</li></ul>
+          <a class="source" href="https://gruenehall.com/calendar/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+      </div>
+    </section>
+    <section class="day-section" id="anytime">
+      <div class="day-header"><h2>Anytime</h2><span>All week</span></div>
+      <div class="venue-list">
+        <article class="venue-card" data-day="Anytime" data-tags="SoCo Christmas community">
+          <div class="venue-top"><div><h3 class="venue-name">Jo’s Coffee</h3><p class="venue-area">South Congress</p></div></div>
+          <div class="chips"><span class="chip">SoCo</span><span class="chip">Christmas</span><span class="chip">community</span></div>
+          <ul class="events"><li><span class="time">Through Friday, Dec 19</span> — Ho Ho Jo’s toy drive at Texas Jo’s locations. Bring a new, unwrapped toy.</li></ul>
+          <a class="source" href="https://www.joscoffee.com/events" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+        <article class="venue-card" data-day="Anytime" data-tags="free live performance">
+          <div class="venue-top"><div><h3 class="venue-name">ACL TV taping watch</h3><p class="venue-area">Downtown</p></div></div>
+          <div class="chips"><span class="chip">free</span><span class="chip">live performance</span></div>
+          <ul class="events"><li><span class="time">Current status</span> — Season 52 is wrapped. No current taping or open ticket giveaway was found.</li></ul>
+          <a class="source" href="https://acltv.com/tapings/" target="_blank" rel="noopener">Official schedule ↗</a>
+        </article>
+      </div>
+    </section>
+    </div>
+    <div class="empty" id="empty">No events match those filters. Try resetting the search.</div>
+
+    <section class="panel" id="conditions">
+      <h2>Weather + planning notes</h2>
+      <div class="weather-grid">
+        <div class="weather-day"><strong>Tuesday</strong>Sunny · 57° / 29°</div>
+        <div class="weather-day"><strong>Wednesday</strong>Sunny · 66° / 34°</div>
+        <div class="weather-day"><strong>Thursday</strong>Mostly cloudy · 61° / 34°</div>
+        <div class="weather-day"><strong>Friday</strong>Mostly cloudy · 70° / 44°</div>
+        <div class="weather-day"><strong>Saturday</strong>Sunny · 64° / 41°</div>
+        <div class="weather-day"><strong>Sunday</strong>Sunny · 69° / 43°</div>
+      </div>
+      <p>Rain chances were approximately 0–2%. Outdoor markets and music currently look dry; bring layers after dark.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Source coverage</h2>
+      <p>This ledger shows what was checked without repeating event details.</p>
+      <details>
+        <summary>View source status</summary>
+        <div class="status-grid">
+          <div class="status"><strong>Listings found</strong>Poodie’s, Iron Wolf, Round Mountain Cider Mill, Sagebrush, Saxon Pub, Broken Spoke, Elephant Room, Sundown Honky Tonk, Floore’s, Gruene Hall, Moody Center, Mohawk, Güero’s, Jo’s, and ACL TV.</div>
+          <div class="status"><strong>No current-week public listing exposed</strong>J5 Eat &amp; Drink, Highway 71 Brewing, Top Notch, Angel’s Icehouse, La Cabana, White Horse, ACL Live, Long Center, Austin Symphony, Luckenbach, ZACH Theatre, Music Lane, Hotel San José, Austin Motel, imogene + willie, and HEYDUDE.</div>
+          <div class="status"><strong>Blocked after available fallbacks</strong>Continental Club, Continental Gallery, C-Boy’s, South Congress Hotel, Hotel Vegas, Stubb’s, Emo’s, Live This Week ATX, and other social-only schedules. Blocked does not mean no events.</div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>Curated by Celeste Marlowe · Verify ticket availability and last-minute schedule changes before leaving.</footer>
+
+  <script>
+    const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Anytime"];
+    const DATE = {Monday:"Dec 14",Tuesday:"Dec 15",Wednesday:"Dec 16",Thursday:"Dec 17",Friday:"Dec 18",Saturday:"Dec 19",Sunday:"Dec 20",Anytime:"All week"};
+    const events = [
+      {day:"Monday",venue:"Poodie’s Hilltop Roadhouse",area:"Spicewood",tags:["music","character"],items:["6:30 PM|Tate Mayeux hosts Gabe Wootton for the Songwriters Showcase."],url:"https://poodies.net/calendar"},
+      {day:"Monday",venue:"Saxon Pub",area:"South Lamar",tags:["music","character"],items:["6:00 PM|Pat Byrne.","8:30 PM|Lonelyland."],url:"https://thesaxonpub.com/events/"},
+      {day:"Monday",venue:"Elephant Room",area:"Downtown",tags:["jazz","21+"],items:["7:00 PM|Austin Jazz Band.","9:00 PM|Jazz Jam hosted by Paul Deemer."],url:"https://elephantroom.com/calendar"},
+      {day:"Monday",venue:"Gruene Hall",area:"Gruene",tags:["music","free","Hill Country"],items:["6:00–9:00 PM|Chris Ruest."],url:"https://gruenehall.com/calendar/"},
+
+      {day:"Tuesday",venue:"Moody Center",area:"Central Austin",tags:["Christmas","concert"],featured:true,items:["Time on event page|Pentatonix — Christmas in the City Tour. Confirm ticket availability and age policy."],url:"https://moodycenteratx.com/event/pentatonix26/"},
+      {day:"Tuesday",venue:"Sagebrush",area:"South Austin",tags:["dance","music"],items:["6:00 PM|Beginner two-step lesson.","7:00 PM|Intermediate two-step lesson.","8:00–11:00 PM|Hayden Butler. $10 cash."],url:"https://sagebrushaustin.com/events"},
+      {day:"Tuesday",venue:"Poodie’s Hilltop Roadhouse",area:"Spicewood",tags:["music","character"],items:["5:00 PM|Troubadillos."],url:"https://poodies.net/calendar"},
+      {day:"Tuesday",venue:"Saxon Pub",area:"South Lamar",tags:["music"],items:["6:00 PM|David Grissom.","8:00 PM|Dave Scher.","10:00 PM|Tunesmiths Tuesdays."],url:"https://thesaxonpub.com/events/"},
+      {day:"Tuesday",venue:"Broken Spoke",area:"South Lamar",tags:["music","dance"],items:["6:00–8:00 PM|Matt Mouton in the restaurant.","8:00 PM|Weldon Henson in the dancehall."],url:"https://www.brokenspokeaustintx.net/events-calendar"},
+      {day:"Tuesday",venue:"Elephant Room",area:"Downtown",tags:["jazz","21+"],items:["6:00 PM|Mitch Watkins Trio.","9:00 PM|Demetries Thornton Quintet."],url:"https://elephantroom.com/calendar"},
+
+      {day:"Wednesday",venue:"Sagebrush",area:"South Austin",tags:["dance","music"],items:["6:00 PM|Advanced two-step lesson.","7:00 PM|Intermediate two-step lesson.","8:00–11:00 PM|Theo Lawrence. $10 cash."],url:"https://sagebrushaustin.com/events"},
+      {day:"Wednesday",venue:"Poodie’s Hilltop Roadhouse",area:"Spicewood",tags:["open mic","music"],items:["8:00 PM|No Bad Wednesdays Open Mic."],url:"https://poodies.net/calendar"},
+      {day:"Wednesday",venue:"Broken Spoke",area:"South Lamar",tags:["dance","music"],items:["6:00–8:00 PM|Manny Velazquez in the restaurant.","8:00–9:00 PM|Two-step lesson.","9:00 PM|Michael Monroe Goodman in the dancehall."],url:"https://www.brokenspokeaustintx.net/events-calendar"},
+      {day:"Wednesday",venue:"Elephant Room",area:"Downtown",tags:["jazz","21+"],items:["6:00 PM|Carolyn Trowbridge Trio.","9:00 PM|MONSTER Big Band."],url:"https://elephantroom.com/calendar"},
+      {day:"Wednesday",venue:"Gruene Hall",area:"Gruene",tags:["music","free","Hill Country"],items:["6:00–9:00 PM|Tony Taylor."],url:"https://gruenehall.com/calendar/"},
+
+      {day:"Thursday",venue:"Güero’s Oak Garden",area:"South Congress",tags:["SoCo","music","restaurant"],items:["6:00–8:00 PM|Dan Whitaker. Cost and age policy were not stated."],url:"https://gueros.com/events/"},
+      {day:"Thursday",venue:"Sagebrush",area:"South Austin",tags:["dance","music"],items:["7:00 PM|Beginner Hill Country two-step lesson.","8:00 PM|Western Fidelity: Joe Ely (1978).","9:00 PM|Western Infidelity. $10 cash."],url:"https://sagebrushaustin.com/events"},
+      {day:"Thursday",venue:"Poodie’s Hilltop Roadhouse",area:"Spicewood",tags:["music"],items:["8:00 PM|Dukes of the Hill Country."],url:"https://poodies.net/calendar"},
+      {day:"Thursday",venue:"Saxon Pub",area:"South Lamar",tags:["music"],items:["6:00 PM|PAACK.","8:00 PM|Patrice Pike Band.","10:00 PM|Austin Mayse Family Night."],url:"https://thesaxonpub.com/events/"},
+      {day:"Thursday",venue:"Broken Spoke",area:"South Lamar",tags:["dance","music","all ages"],items:["6:00–8:00 PM|Tracie Lynn in the restaurant.","8:00–9:00 PM|Two-step lesson.","9:00 PM|Chaparral with Jeff Hughes in the dancehall. Minors are preferred with a parent."],url:"https://www.brokenspokeaustintx.net/events-calendar"},
+      {day:"Thursday",venue:"Elephant Room",area:"Downtown",tags:["jazz","21+"],items:["6:00 PM|Sarah Sharp Quintet.","9:00 PM|Tony Bray Quintet."],url:"https://elephantroom.com/calendar"},
+      {day:"Thursday",venue:"Mohawk",area:"Red River",tags:["music","concert"],items:["Time on ticket page|The Lemon Twigs, presented by KUTX and Resound. Ticket feed: $15 + $1.20 fee; confirm age policy."],url:"https://mohawkaustin.com/"},
+      {day:"Thursday",venue:"Gruene Hall",area:"Gruene",tags:["music","Hill Country"],featured:true,items:["7:00 PM|Doors.","8:00 PM|Ashton Naylor and Colton Mortensen.","9:30 PM|William Clark Green acoustic Good Time Tour. $25."],url:"https://gruenehall.com/calendar/"},
+
+      {day:"Friday",venue:"Sagebrush",area:"South Austin",tags:["benefit","music"],featured:true,items:["5:00–8:00 PM|Blaze Foley’s 77th birthday matinee, hosted by George Ensle with guests. $10 cash; partial Central Texas Food Bank benefit.","9:00 PM|Doors for Dead Eye.","9:30 PM–12:30 AM|Dead Eye."],url:"https://sagebrushaustin.com/events"},
+      {day:"Friday",venue:"Poodie’s Hilltop Roadhouse",area:"Spicewood",tags:["music","character"],featured:true,items:["9:30 PM|Gary P. Nunn. Advance ticket link available on the venue calendar."],url:"https://poodies.net/calendar"},
+      {day:"Friday",venue:"Round Mountain Cider Mill",area:"Round Mountain",tags:["free","community"],items:["5:00–8:00 PM|Mah Jong open play."],url:"https://www.roundmountaincidermill.com/live-music/"},
+      {day:"Friday",venue:"Sundown Honky Tonk",area:"East Austin",tags:["music","character"],items:["8:00–11:00 PM|Gus Clark. Ticket and age information were not stated."],url:"https://www.sundownhonkytonk.com/live-music"},
+      {day:"Friday",venue:"Saxon Pub",area:"South Lamar",tags:["music"],items:["6:00 PM|TG BAD.","8:00 PM|Del Castillo Trio.","10:00 PM|Mike Zito."],url:"https://thesaxonpub.com/events/"},
+      {day:"Friday",venue:"Broken Spoke",area:"South Lamar",tags:["dance","music","all ages"],items:["6:00–8:00 PM|Lee Mathis in the restaurant.","8:00–9:00 PM|Two-step lesson.","9:00 PM|The Wagoneers with Monte Warden in the dancehall. Minors are preferred with a parent."],url:"https://www.brokenspokeaustintx.net/events-calendar"},
+      {day:"Friday",venue:"Elephant Room",area:"Downtown",tags:["jazz","21+"],items:["6:00 PM|Summer Trio.","9:00 PM|Red Young TENOR MADNESS."],url:"https://elephantroom.com/calendar"},
+      {day:"Friday",venue:"Mohawk",area:"Red River",tags:["music","concert"],items:["Time on ticket page|Mohawk 20th Anniversary with The Sword. Ticket feed: $15 + $1.20 fee; confirm age policy."],url:"https://mohawkaustin.com/"},
+      {day:"Friday",venue:"Floore’s Country Store",area:"Helotes",tags:["music","Hill Country"],items:["Time on venue page|Henry Merchant with Ronnie and the Redwoods. Confirm ticket and age policy."],url:"https://liveatfloores.com/upcoming-events/"},
+      {day:"Friday",venue:"Gruene Hall",area:"Gruene",tags:["music","Hill Country"],items:["7:00 PM|Doors.","8:00 PM|Aiden Logsdon and The Outlaws.","9:30 PM|William Clark Green full-band show. $25."],url:"https://gruenehall.com/calendar/"},
+
+      {day:"Saturday",venue:"Iron Wolf Ranch & Distillery",area:"Spicewood",tags:["Christmas","market","music"],items:["Time not published|Christmas Bazaar Sip N Shop with holiday vendors and live music. Cost and age policy were not published."],url:"https://ironwolfranch.com/events/"},
+      {day:"Saturday",venue:"Round Mountain Cider Mill",area:"Round Mountain",tags:["Christmas","family","free","music"],featured:true,items:["5:00–10:00 PM|Christmas Extravaganza with Suede."],url:"https://www.roundmountaincidermill.com/live-music/"},
+      {day:"Saturday",venue:"Sundown Honky Tonk",area:"East Austin",tags:["music"],items:["8:00–11:00 PM|David Miner."],url:"https://www.sundownhonkytonk.com/live-music"},
+      {day:"Saturday",venue:"Saxon Pub",area:"South Lamar",tags:["music"],items:["4:00 PM|Lost Austin Band.","6:00 PM|Texas Women Songwriters Dolly Parton Tribute.","8:00 PM|The Last Jimenez.","10:00 PM|Bruce Robison."],url:"https://thesaxonpub.com/events/"},
+      {day:"Saturday",venue:"Broken Spoke",area:"South Lamar",tags:["dance","music"],items:["6:00–8:00 PM|Silverheels in the restaurant.","8:00–9:00 PM|Two-step lesson.","9:00 PM|Matt Mercado in the dancehall."],url:"https://www.brokenspokeaustintx.net/events-calendar"},
+      {day:"Saturday",venue:"Elephant Room",area:"Downtown",tags:["jazz","21+"],items:["9:00 PM|Michael Malone NUJAZZSWING."],url:"https://elephantroom.com/calendar"},
+      {day:"Saturday",venue:"Mohawk",area:"Red River",tags:["music","concert"],items:["Time on ticket page|Lucy Bedroque. Ticket feed: $15 + $1.20 fee; confirm age policy."],url:"https://mohawkaustin.com/"},
+      {day:"Saturday",venue:"Floore’s Country Store",area:"Helotes",tags:["music","Hill Country"],items:["Time on venue page|Kolby Cooper with Jaxon Malone. Confirm ticket and age policy."],url:"https://liveatfloores.com/upcoming-events/"},
+      {day:"Saturday",venue:"Gruene Hall",area:"Gruene",tags:["music","free","Christmas"],items:["11:00 AM–1:00 PM|Allan Hendrickson. Free.","1:00–5:00 PM|Bo Phillips. Free.","8:00 PM|Doors for the Jon Wolfe Honky Tonk Holiday Show.","9:00 PM|Trevor Underwood.","10:00 PM|Jon Wolfe. $25."],url:"https://gruenehall.com/calendar/"},
+
+      {day:"Sunday",venue:"Jo’s Coffee South Congress",area:"South Congress",tags:["SoCo","music","free"],items:["12:30–3:00 PM|Sinners Brunch with Georgia Parker and Jo’s House Band."],url:"https://www.joscoffee.com/events"},
+      {day:"Sunday",venue:"Round Mountain Cider Mill",area:"Round Mountain",tags:["market","family","free","music"],items:["12:00–4:00 PM|Vendor Market.","1:00–4:00 PM|Sammy J."],url:"https://www.roundmountaincidermill.com/live-music/"},
+      {day:"Sunday",venue:"Sagebrush",area:"South Austin",tags:["dance","music"],items:["5:00 PM|Advanced two-step lesson.","6:00 PM|Intermediate two-step lesson.","7:00–10:00 PM|Matt Tedder."],url:"https://sagebrushaustin.com/events"},
+      {day:"Sunday",venue:"Saxon Pub",area:"South Lamar",tags:["music","benefit"],items:["1:00 PM|Purgatory Players Gospel Brunch benefiting the Central Texas Food Bank.","4:30 PM|Grouchy Like Riley.","6:30 PM|The Resentments."],url:"https://thesaxonpub.com/events/"},
+      {day:"Sunday",venue:"Elephant Room",area:"Downtown",tags:["jazz","21+"],items:["8:00 PM|Mitch Watkins Trio."],url:"https://elephantroom.com/calendar"},
+      {day:"Sunday",venue:"Floore’s Country Store",area:"Helotes",tags:["free","all ages","dance"],items:["Time on venue page|Dine and Dance with David Miner."],url:"https://liveatfloores.com/upcoming-events/"},
+      {day:"Sunday",venue:"Gruene Hall",area:"Gruene",tags:["music","free","Hill Country"],items:["11:30 AM–2:30 PM|Dawn and Hawkes.","3:00–6:00 PM|Bret Graham."],url:"https://gruenehall.com/calendar/"},
+
+      {day:"Anytime",venue:"Jo’s Coffee",area:"South Congress",tags:["SoCo","Christmas","community"],items:["Through Friday, Dec 19|Ho Ho Jo’s toy drive at Texas Jo’s locations. Bring a new, unwrapped toy."],url:"https://www.joscoffee.com/events"},
+      {day:"Anytime",venue:"ACL TV taping watch",area:"Downtown",tags:["free","live performance"],items:["Current status|Season 52 is wrapped. No current taping or open ticket giveaway was found."],url:"https://acltv.com/tapings/"}
+    ];
+
+    const state = { day: "All", tag: "All", query: "" };
+    const root = document.getElementById("eventsRoot");
+    const empty = document.getElementById("empty");
+    const dayNav = document.getElementById("dayNav");
+    const tagNav = document.getElementById("tagNav");
+    const search = document.getElementById("search");
+    const allTags = ["All", "SoCo", "music", "dance", "jazz", "Christmas", "free", "family", "benefit"];
+
+    function button(label, type) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = type === "day" ? "day-btn" : "tag-btn";
+      b.textContent = label;
+      b.dataset.value = label;
+      b.addEventListener("click", () => {
+        state[type] = label;
+        render();
+      });
+      return b;
+    }
+
+    ["All", ...DAYS].forEach(d => dayNav.appendChild(button(d, "day")));
+    allTags.forEach(t => tagNav.appendChild(button(t, "tag")));
+
+    function matches(e) {
+      const dayOK = state.day === "All" || e.day === state.day;
+      const tagOK = state.tag === "All" || e.tags.some(t => t.toLowerCase() === state.tag.toLowerCase());
+      const haystack = [e.day, e.venue, e.area, ...e.tags, ...e.items].join(" ").toLowerCase();
+      return dayOK && tagOK && haystack.includes(state.query.toLowerCase());
+    }
+
+    function renderCard(e) {
+      const card = document.createElement("article");
+      card.className = "venue-card" + (e.featured ? " featured" : "");
+      card.innerHTML = `
+        <div class="venue-top">
+          <div><h3 class="venue-name">${escapeHTML(e.venue)}</h3><p class="venue-area">${escapeHTML(e.area)}</p></div>
+          ${e.featured ? '<span class="star" aria-label="Featured event">★</span>' : ''}
+        </div>
+        <div class="chips">${e.tags.map(t => `<span class="chip">${escapeHTML(t)}</span>`).join("")}</div>
+        <ul class="events">${e.items.map(item => { const [time, detail] = item.split("|"); return `<li><span class="time">${escapeHTML(time)}</span> — ${escapeHTML(detail)}</li>`; }).join("")}</ul>
+        <a class="source" href="${e.url}" target="_blank" rel="noopener">Official schedule ↗</a>`;
+      return card;
+    }
+
+    function render() {
+      document.querySelectorAll(".day-btn").forEach(b => b.classList.toggle("active", b.dataset.value === state.day));
+      document.querySelectorAll(".tag-btn").forEach(b => b.classList.toggle("active", b.dataset.value === state.tag));
+      const filtered = events.filter(matches);
+      root.replaceChildren();
+      DAYS.forEach(day => {
+        const rows = filtered.filter(e => e.day === day);
+        if (!rows.length) return;
+        const section = document.createElement("section");
+        section.className = "day-section";
+        section.id = day.toLowerCase();
+        section.innerHTML = `<div class="day-header"><h2>${day}</h2><span>${DATE[day]}</span></div>`;
+        const list = document.createElement("div");
+        list.className = "venue-list";
+        rows.forEach(e => list.appendChild(renderCard(e)));
+        section.appendChild(list);
+        root.appendChild(section);
+      });
+      empty.style.display = filtered.length ? "none" : "block";
+      document.getElementById("eventCount").textContent = filtered.reduce((n,e) => n + e.items.length, 0);
+      document.getElementById("venueCount").textContent = filtered.length;
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
+    }
+
+    search.addEventListener("input", e => { state.query = e.target.value.trim(); render(); });
+    document.getElementById("clear").addEventListener("click", () => { state.day = "All"; state.tag = "All"; state.query = ""; search.value = ""; render(); });
+    render();
+  </script>
+</body>
+</html>

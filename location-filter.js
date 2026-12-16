@@ -23,7 +23,10 @@
     "sundown honky tonk": [30.7597073, -98.6752767],
     "floore’s country store": [29.5779359, -98.6905158],
     "floore's country store": [29.5779359, -98.6905158],
-    "iron wolf ranch & distillery": [30.4538493, -98.1690451]
+    "iron wolf ranch & distillery": [30.4538493, -98.1690451],
+    "the still austin quarter": [30.2190600, -97.7609440],
+    "still austin quarter": [30.2190600, -97.7609440],
+    "still austin whiskey co.": [30.2190600, -97.7609440]
   };
 
   const areaLocations = {

@@ -26,7 +26,12 @@
     "iron wolf ranch & distillery": [30.4538493, -98.1690451],
     "the still austin quarter": [30.2190600, -97.7609440],
     "still austin quarter": [30.2190600, -97.7609440],
-    "still austin whiskey co.": [30.2190600, -97.7609440]
+    "still austin whiskey co.": [30.2190600, -97.7609440],
+    "austin trail of lights": [30.2694065, -97.7735775],
+    "mozart’s festival of lights": [30.2952334, -97.7843815],
+    "mozart's festival of lights": [30.2952334, -97.7843815],
+    "armadillo christmas bazaar": [30.2606045, -97.7528317],
+    "blue genie art bazaar": [30.3211058, -97.7132789]
   };
 
   const areaLocations = {
@@ -37,6 +42,10 @@
     "south austin": [30.2067, -97.7745],
     "south congress": [30.2502, -97.7494],
     "south lamar": [30.2474, -97.7732],
+    "north austin": [30.3211, -97.7133],
+    "lake austin": [30.2952, -97.7844],
+    "zilker park": [30.2694, -97.7736],
+    "palmer events center": [30.2606, -97.7528],
     "spicewood": [30.4755, -98.1564],
     "gruene": [29.7383, -98.1045],
     "round mountain": [30.4316, -98.3442],
